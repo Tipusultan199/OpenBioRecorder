@@ -5,13 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "openbiorecorder"
 dynamic = ["version"]
-description = "Records EEG, EMG and eye tracking together, on one clock. Free and open source."
+description = "Free, open-source software to record EEG, EMG and eye tracking together, on one clock."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Tipu Sultan" }]
-keywords = ["EEG", "EMG", "eye tracking", "biosignals", "multimodal", "synchronization", "Lab Streaming Layer", "LSL",
+keywords = ["EEG", "EMG", "eye tracking", "gaze", "electroencephalography", "electromyography", "biosignals",
+            "physiological signals", "psychophysiology", "neuroscience", "psychology", "multimodal", "data collection",
+            "data acquisition", "recording", "synchronization", "Lab Streaming Layer", "LSL", "XDF",
+            "brain-computer interface", "human-computer interaction", "human-robot interaction",
             "Pupil Labs Neon", "Enobio", "biosignalsplux", "OpenBCI"]
 classifiers = [
     "Development Status :: 4 - Beta",

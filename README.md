@@ -34,6 +34,18 @@ Use one of them, two, or all three.
 | **Open files** | One table per sensor, one table with all sensors, one table per trial, XDF, MATLAB, and tables with the column names of iMotions exports. |
 | **Safe recordings** | The data are written twice per second. After a power cut, everything up to the last seconds is there. |
 
+## Use it for your work
+
+| Field | What you can record |
+|---|---|
+| Neuroscience, psychology | Brain, muscle and eye responses to tasks, pictures or sounds, with the time of every trial |
+| Brain–computer interfaces (BCI) | Labelled EEG and EMG trials to train and test models |
+| Human–robot interaction (HRI) | Gaze, muscle activity and EEG while a person works with a robot; the robot program sends its events as markers |
+| Human–computer interaction (HCI), usability | Gaze, EEG and muscle activity while people use an app, a website or a game |
+| Rehabilitation, sports science, ergonomics | Muscle activity during exercises or work, together with where the person looks |
+| Machine learning | Data sets from several sensors on one time axis, as CSV, MATLAB or XDF files |
+| Teaching | Lab courses with real sensors, or with simulated ones on every computer |
+
 ## Install
 
 You need Windows 10 or 11 and [Python 3.10 or newer](https://www.python.org/downloads/). If the Python installer shows **Add python.exe to PATH**, tick it.
@@ -127,3 +139,5 @@ If OpenBioRecorder helps your research, please cite it. GitHub shows the referen
 ## Notes
 
 OpenBioRecorder is made for research and teaching, not for medical diagnosis. It is an independent project. It builds on the [Lab Streaming Layer](https://labstreaminglayer.org), the [Pupil Labs Realtime API](https://github.com/pupil-labs/realtime-python-api) and [BrainFlow](https://brainflow.org). iMotions, Enobio, Starstim, NIC2, biosignalsplux, OpenSignals, Pupil Labs, Neon and OpenBCI are names of their respective owners.
+
+**Keywords:** EEG recording software, EMG recording software, eye tracking software, electroencephalography, electromyography, gaze, pupil size, biosignals, physiological signals, psychophysiology, multimodal data collection, data acquisition, sensor synchronization, event markers, Lab Streaming Layer (LSL), XDF, brain–computer interface, human–computer interaction, human–robot interaction, Enobio, biosignalsplux, Pupil Labs Neon, OpenBCI, Python, Windows, open source, iMotions alternative
