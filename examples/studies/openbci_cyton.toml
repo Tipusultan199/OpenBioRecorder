@@ -1,0 +1,9 @@
+# EEG from an OpenBCI Cyton board through BrainFlow. Needs one more package:  pip install brainflow
+name = "OpenBCI Cyton"
+
+[eeg]
+use = true
+device = "brainflow"
+board = "CYTON_BOARD"
+address = "COM3"                # the port of the USB dongle; on macOS and Linux for example "/dev/ttyUSB0"
+channels = ["Fp1", "Fp2", "C3", "C4", "P7", "P8", "O1", "O2"]

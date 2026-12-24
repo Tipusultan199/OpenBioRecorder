@@ -1,0 +1,8 @@
+# One sensor: EEG from any program that sends over LSL (NIC2, OpenBCI GUI, BrainVision LSL Viewer and many others).
+name = "EEG only"
+markers = ["Eyes open", "Eyes closed", "Artifact"]
+
+[eeg]
+use = true
+device = "lsl"
+stream = ""                     # empty: the first EEG stream on the network

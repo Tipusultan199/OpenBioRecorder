@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# recordings and personal files never belong into the repository
+OpenBioRecordings/
+recordings/
+*.xdf
+*.mat
+session.json
+
+# editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

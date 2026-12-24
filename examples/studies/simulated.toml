@@ -1,0 +1,21 @@
+# Three simulated sensors, for practice without hardware.
+name = "Practice"
+markers = ["Marker 1", "Marker 2", "Marker 3"]
+
+[eeg]
+use = true
+device = "simulated"
+
+[emg]
+use = true
+device = "simulated"
+
+[eye]
+use = true
+device = "simulated"
+
+[trials]
+use = true
+tasks = ["Reach", "Grasp"]
+repeats = 3
+cue_s = 3.0

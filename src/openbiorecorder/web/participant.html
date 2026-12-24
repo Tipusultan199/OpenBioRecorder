@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Participant screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0;background:#111;color:#f4f4f4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;cursor:none}
+#stage{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:5vmin;box-sizing:border-box;
+white-space:pre-line;overflow-wrap:anywhere;line-height:1.2}
+#stage.cue{font-size:15vmin;font-weight:650}#stage.text,#stage.end{font-size:5.5vmin;color:#d0d0d0}#stage.break,#stage.paused{font-size:8vmin;color:#d0d0d0}
+#stage.rest,#stage.waiting{font-size:16vmin;font-weight:300;color:#9a9a9a}
+#hint{position:fixed;inset:auto 0 24px;text-align:center;color:#8a8a8a;font-size:15px;cursor:default}
+</style>
+</head>
+<body>
+<div id="stage" class="text"></div>
+<div id="hint">Move this window to the participant's screen and click it once: it fills the screen and turns the sound on.</div>
+<script>
+'use strict';
+const stage = document.getElementById('stage'), hint = document.getElementById('hint');
+let readings = [], items = [], shown = 0, audio = null, beeps = new Map(), refresh = 1 / 60, lastFrame = 0;
+const offset = () => readings.reduce((a, b) => b.trip < a.trip ? b : a).offset;        // the quickest answer knows the time best
+const now = () => performance.now() / 1000 + offset();
+
+document.addEventListener('click', () => {
+  hint.hidden = true;
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  audio = audio || new AudioContext();
+  audio.resume();
+});
+async function poll() {
+  try {
+    const a = performance.now();
+    const answer = await (await fetch('/api/screen')).json();
+    const b = performance.now();
+    readings.push({trip: b - a, offset: answer.now - (a + b) / 2000});
+    readings = readings.slice(-40);
+    items = answer.items;
+    if (!items.length && !shown) paint({kind: 'text', text: answer.recording ? 'Please wait.' : 'Welcome!'});
+    beep();
+  } catch (problem) { /* try again */ }
+  setTimeout(poll, 120);
+}
+function beep() {
+  if (!audio) return;
+  for (const [id, tone] of beeps) if (!items.some(i => i.id === id)) { tone.stop(); beeps.delete(id); }
+  for (const item of items) {
+    const wait = item.at - now();
+    if (!item.sound || beeps.has(item.id) || wait < 0) continue;
+    const tone = audio.createOscillator(), level = audio.createGain(), start = audio.currentTime + wait;
+    tone.frequency.value = 880;
+    level.gain.setValueAtTime(0, start);
+    level.gain.linearRampToValueAtTime(.35, start + .005);
+    level.gain.setValueAtTime(.35, start + .11);
+    level.gain.linearRampToValueAtTime(0, start + .12);
+    tone.connect(level).connect(audio.destination);
+    tone.start(start);
+    tone.stop(start + .13);
+    beeps.set(item.id, tone);
+  }
+}
+function paint(item) {
+  stage.className = item.kind;
+  stage.textContent = {rest: '+', waiting: '+'}[item.kind] || item.text;
+}
+function frame(stamp) {
+  const step = (stamp - lastFrame) / 1000;
+  if (step > .003 && step < .05) refresh += .05 * (step - refresh);
+  lastFrame = stamp;
+  if (readings.length) {
+    const t = now() + 1.5 * refresh;                            // a change now is on the screen one refresh later
+    const item = items.filter(i => i.at <= t).pop();
+    if (item && item.id !== shown) {
+      shown = item.id;
+      paint(item);
+      if (item.kind === 'cue') requestAnimationFrame(() => {     // this runs when the picture is on the screen
+        fetch('/api/shown', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: item.id, t: now()})});
+      });
+    }
+  }
+  requestAnimationFrame(frame);
+}
+poll();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

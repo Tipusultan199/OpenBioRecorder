@@ -1,0 +1,8 @@
+# One sensor: Pupil Labs Neon glasses. Gaze, pupil size, head motion, fixations, saccades and blinks.
+name = "Eye tracking only"
+markers = ["Look at the target", "Free viewing"]
+
+[eye]
+use = true
+device = "neon"
+address = ""                    # empty: search the network

@@ -1,0 +1,11 @@
+# Two sensors: EEG and EMG over LSL, for example NIC2 and OpenSignals on the same computer.
+name = "EEG and EMG"
+markers = ["Marker 1", "Marker 2", "Marker 3"]
+
+[eeg]
+use = true
+device = "lsl"
+
+[emg]
+use = true
+device = "lsl"

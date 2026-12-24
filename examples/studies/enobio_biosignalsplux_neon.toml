@@ -1,0 +1,39 @@
+# All three sensors: Enobio EEG, biosignalsplux EMG and Pupil Labs Neon glasses.
+# Open it on the Study page of the app, or start with:  openbiorecorder --study enobio_biosignalsplux_neon.toml
+name = "Three sensors"
+markers = ["Participant moved", "Electrode checked", "Question"]
+
+[eeg]
+use = true
+device = "lsl"                  # NIC2 sends the EEG over LSL
+stream = ""                     # empty: the first EEG stream on the network
+channels = []                   # your electrode names, for example ["Fz", "C3", "Cz", "C4", "P3", "Pz", "P4", "Oz"]
+latency_ms = 0.0                # the sync test measures this once
+
+[emg]
+use = true
+device = "lsl"                  # OpenSignals sends the EMG over LSL
+stream = "OpenSignals"
+channels = []                   # your muscle names, for example ["Flexor", "Extensor"]
+latency_ms = 0.0
+
+[eye]
+use = true
+device = "neon"
+address = ""                    # empty: search the network; or the address in the Companion app, for example "192.168.1.20"
+record_on_phone = false         # true: the phone records too, with the scene video
+
+[trials]
+use = true
+tasks = ["Reach", "Grasp", "Lift", "Release"]
+repeats = 10
+order = "random"                # every task once per round, in random order
+first_rest_s = 5.0
+rest_s = 3.0
+rest_extra_s = 1.0              # up to one more second of rest, so that the cue comes as a surprise
+cue_s = 4.0
+break_every = 20
+
+[recording]
+exports = ["csv", "merged"]     # made after every recording
+lsl_markers = true              # also record markers from PsychoPy and other programs

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenBioRecorder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191919'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M4 17h6l3-8 5 15 3-7h7"/></svg>
+    <span>OpenBioRecorder</span><span id="study-name" class="soft"></span></div>
+  <nav aria-label="Pages">
+    <a href="#sensors">Sensors</a><a href="#study">Study</a><a href="#record">Record</a><a href="#recordings">Recordings</a>
+  </nav>
+  <div class="right"><span id="rec" class="rec" hidden><i></i><span id="rec-time"></span></span>
+    <a class="btn quiet" href="https://github.com/Tipusultan199/OpenBioRecorder/tree/main/docs" target="_blank" rel="noreferrer">Help</a>
+    <button id="quit" class="btn quiet" type="button">Quit</button></div>
+</header>
+<div id="alert" class="alert" role="alert" hidden></div>
+<main>
+  <section id="page-sensors" hidden>
+    <h1>Sensors</h1>
+    <p class="lead">Turn on the sensors you use: one, two or all three. Everything else works the same.</p>
+    <div id="cards" class="cards"></div>
+    <div class="signals"></div>
+    <div class="card" id="sync-card">
+      <div class="row between"><div><h2>Sync test</h2>
+        <p class="soft">Measures the delay of each device, once per setup. Hold an EEG electrode, an EMG electrode and the
+          glasses together and tap them with a fingertip about once per second.</p></div>
+        <button id="sync-start" class="btn" type="button">Start (25 s)</button></div>
+      <div id="sync-out"></div>
+    </div>
+  </section>
+
+  <section id="page-study" hidden>
+    <h1>Study</h1>
+    <p class="lead">These settings are kept for the next time. Save them as a file to share the study.</p>
+    <form id="study-form" class="two" autocomplete="off">
+      <div class="card">
+        <h2>Recording</h2>
+        <label class="field">Name of the study<input name="name" required maxlength="80"></label>
+        <label class="field">Folder for recordings<input name="recording.folder" placeholder="">
+          <small>Leave empty to use the folder OpenBioRecordings in your home folder.</small></label>
+        <fieldset><legend>Files made after every recording</legend><div id="exports" class="checks"></div></fieldset>
+        <label class="check"><input type="checkbox" name="recording.lsl_markers">Record the LSL markers of other programs</label>
+        <label class="field">Marker buttons, one per line (keys 1 to 9)<textarea name="markers" rows="4"></textarea></label>
+      </div>
+      <div class="card">
+        <div class="row between"><h2>Trials</h2><label class="switch"><input type="checkbox" name="trials.use" role="switch">
+          <span aria-hidden="true"></span><b>Show tasks to the participant</b></label></div>
+        <label class="field">Tasks, one per line<textarea name="trials.tasks" rows="5"></textarea></label>
+        <div class="grid3">
+          <label class="field">Repeats of each task<input type="number" name="trials.repeats" min="1" max="10000" step="1"></label>
+          <label class="field">Order<select name="trials.order"><option value="random">Random in every round</option>
+            <option value="blocks">Task by task</option><option value="listed">As listed</option></select></label>
+          <label class="field">Next trial starts<select name="trials.start"><option value="automatic">By itself</option>
+            <option value="manual">When I press space</option></select></label>
+          <label class="field">Task on screen (s)<input type="number" name="trials.cue_s" min="0.1" step="any"></label>
+          <label class="field">Rest (s)<input type="number" name="trials.rest_s" min="0" step="any"></label>
+          <label class="field">Random extra rest up to (s)<input type="number" name="trials.rest_extra_s" min="0" step="any"></label>
+          <label class="field">Rest before the first trial (s)<input type="number" name="trials.first_rest_s" min="0" step="any"></label>
+          <label class="field">Break after ... trials (0: none)<input type="number" name="trials.break_every" min="0" step="1"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="trials.sound">Beep when a task appears</label>
+        <label class="field">Text before the first trial<textarea name="trials.instructions" rows="2"></textarea></label>
+        <p id="trial-sum" class="soft"></p>
+      </div>
+      <div class="bar"><button class="btn primary" type="submit">Save</button><span id="study-state" class="soft" role="status"></span>
+        <span class="grow"></span><a class="btn quiet" href="/study.toml" download="study.toml">Save as file</a>
+        <label class="btn quiet file">Open file<input type="file" id="study-file" accept=".toml"></label></div>
+    </form>
+  </section>
+
+  <section id="page-record" hidden>
+    <div class="record">
+      <div class="side">
+        <div class="card">
+          <label class="field">Participant<input id="participant" maxlength="60" placeholder="for example P01"></label>
+          <label class="field">Note<input id="note" maxlength="300" placeholder="optional"></label>
+          <button id="start" class="btn primary big" type="button">Start recording</button>
+          <button id="stop" class="btn danger big" type="button" hidden>Stop recording</button>
+          <p id="rec-info" class="soft" role="status"></p>
+        </div>
+        <div class="card" id="trials-card">
+          <div class="row between"><h2>Trials</h2><a href="/participant" target="openbiorecorder-participant">Participant screen</a></div>
+          <div id="trial-now"></div>
+          <div class="row wrap" id="trial-buttons"></div>
+        </div>
+        <div class="card">
+          <h2>Markers</h2>
+          <div id="marker-buttons" class="markers"></div>
+          <form id="marker-form" class="row"><input id="marker-text" maxlength="200" aria-label="Your own marker"
+            placeholder="Your own marker"><button class="btn" type="submit">Add</button></form>
+          <ul id="feed" class="feed" aria-live="off"></ul>
+          <p id="marker-programs" class="soft"></p>
+        </div>
+      </div>
+      <div class="signals"></div>
+    </div>
+  </section>
+
+  <section id="page-recordings" hidden>
+    <div class="row between"><div><h1>Recordings</h1><p class="lead" id="base"></p></div>
+      <button class="btn" type="button" id="open-base">Open the folder</button></div>
+    <div class="card scroll"><table id="sessions"><thead><tr><th>Started</th><th>Participant</th><th>Study</th><th>Length</th>
+      <th>Sensors</th><th>Files</th><th><span class="hidden">Actions</span></th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<dialog id="export-dialog"><form method="dialog"><h2>Make files</h2><p class="soft" id="export-who"></p>
+  <div id="export-kinds" class="checks column"></div>
+  <div class="row end"><button class="btn quiet" value="cancel">Cancel</button><button class="btn primary" value="ok">Make them</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

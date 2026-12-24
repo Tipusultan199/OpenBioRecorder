@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbiorecorder"
+dynamic = ["version"]
+description = "Records EEG, EMG and eye tracking together, on one clock. Free and open source."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tipu Sultan" }]
+keywords = ["EEG", "EMG", "eye tracking", "biosignals", "multimodal", "synchronization", "Lab Streaming Layer", "LSL",
+            "Pupil Labs Neon", "Enobio", "biosignalsplux", "OpenBCI"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Human Machine Interfaces",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pylsl>=1.20",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+neon = ["pupil-labs-realtime-api>=1.9"]
+brainflow = ["brainflow>=5.12"]
+matlab = ["scipy>=1.10"]
+all = ["openbiorecorder[neon,brainflow,matlab]"]
+
+[project.scripts]
+openbiorecorder = "openbiorecorder.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Tipusultan199/OpenBioRecorder"
+Documentation = "https://github.com/Tipusultan199/OpenBioRecorder/tree/main/docs"
+Issues = "https://github.com/Tipusultan199/OpenBioRecorder/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "openbiorecorder.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"openbiorecorder.web" = ["*.html", "*.css", "*.js"]

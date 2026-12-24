@@ -1,0 +1,10 @@
+# One sensor: EMG from a biosignalsplux hub with OpenSignals.
+name = "EMG only"
+markers = ["Maximum force", "Rest"]
+
+[emg]
+use = true
+device = "lsl"
+stream = "OpenSignals"
+channels = ["Flexor", "Extensor"]       # as many names as the hub has EMG sensors
+convert = "auto"                        # raw 16-bit counts become millivolts

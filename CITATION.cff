@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use OpenBioRecorder in your research, please cite it as below."
+type: software
+title: "OpenBioRecorder: records EEG, EMG and eye tracking together, on one clock"
+abstract: >-
+  Open-source software for synchronized recordings of EEG, EMG and eye tracking with one, two or three sensors. It connects
+  to Enobio, biosignalsplux, Pupil Labs Neon, OpenBCI and every device that sends over the Lab Streaming Layer, puts all
+  samples on one clock, runs trials, stores markers, and exports CSV, XDF and MATLAB files.
+authors:
+  - family-names: "Sultan"
+    given-names: "Tipu"
+    affiliation: "Saint Louis University"
+version: 0.1.0
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/Tipusultan199/OpenBioRecorder"
+keywords:
+  - EEG
+  - EMG
+  - eye tracking
+  - biosignals
+  - synchronization
+  - Lab Streaming Layer
